@@ -1,0 +1,21 @@
+{
+  "name": "bookhub-ceds411",
+  "version": "1.0.0",
+  "description": "BookHub \u2014 Online Library & Book Borrowing System (CEDS 411 Project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "library",
+    "book-borrowing",
+    "express",
+    "bootstrap5",
+    "open-library",
+    "ceds-411"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "REQ-1001",
+    "bookId": "BK-001",
+    "bookTitle": "Structure and Interpretation of Computer Programs (SICP)",
+    "borrowerName": "Rayan Althobaiti",
+    "studentId": "2442161",
+    "borrowerEmail": "rayan.student@uj.edu.sa",
+    "borrowDate": "2026-11-25",
+    "dueDate": "2026-12-09",
+    "notes": "Reference for algorithm abstraction coursework.",
+    "status": "approved",
+    "createdAt": "2026-11-25T10:15:00Z",
+    "updatedAt": "2026-11-25T11:00:00Z"
+  },
+  {
+    "id": "REQ-1002",
+    "bookId": "BK-005",
+    "bookTitle": "Dive into Deep Learning",
+    "borrowerName": "Sara Alharbi",
+    "studentId": "2441890",
+    "borrowerEmail": "sara.alharbi@uj.edu.sa",
+    "borrowDate": "2026-11-28",
+    "dueDate": "2026-12-12",
+    "notes": "Studying neural network architectures.",
+    "status": "approved",
+    "createdAt": "2026-11-28T09:30:00Z",
+    "updatedAt": "2026-11-28T10:05:00Z"
+  },
+  {
+    "id": "REQ-1003",
+    "bookId": "BK-009",
+    "bookTitle": "An Introduction to Statistical Learning (with Applications in Python)",
+    "borrowerName": "Omar Alghamdi",
+    "studentId": "2443012",
+    "borrowerEmail": "omar.alghamdi@uj.edu.sa",
+    "borrowDate": "2026-12-02",
+    "dueDate": "2026-12-16",
+    "notes": "Needed for classification lab preparation.",
+    "status": "pending",
+    "createdAt": "2026-12-02T14:10:00Z",
+    "updatedAt": "2026-12-02T14:10:00Z"
+  },
+  {
+    "id": "REQ-1004",
+    "bookId": "BK-023",
+    "bookTitle": "Pride and Prejudice",
+    "borrowerName": "Noura Alzahrani",
+    "studentId": "2440519",
+    "borrowerEmail": "noura.alzahrani@uj.edu.sa",
+    "borrowDate": "2026-11-10",
+    "dueDate": "2026-11-24",
+    "notes": "Literature seminar reading.",
+    "status": "returned",
+    "createdAt": "2026-11-10T12:00:00Z",
+    "updatedAt": "2026-11-23T16:40:00Z"
+  },
+  {
+    "id": "REQ-1005",
+    "bookId": "BK-005",
+    "bookTitle": "Dive into Deep Learning",
+    "borrowerName": "rayan majed",
+    "studentId": "2442161",
+    "borrowerEmail": "rayanmajed1426@gmail.com",
+    "borrowDate": "2026-12-03",
+    "dueDate": "2026-12-17",
+    "notes": "",
+    "status": "approved",
+    "createdAt": "2026-12-03T11:13:11.445Z",
+    "updatedAt": "2026-12-03T11:13:35.944Z"
+  }
+]

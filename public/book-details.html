@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Details | BookHub — Online Library &amp; Book Borrowing System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-bookhub" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-book-half fs-4" aria-hidden="true"></i>
+          <span>BookHub</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item">
+              <a class="nav-link " href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="books.html" aria-current="page">Catalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="borrow.html">Borrow a Book</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="my-requests.html">My Requests & Reading List <span id="navReadingCount" class="badge bg-warning text-dark ms-1">0</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="admin.html">Admin Panel</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container py-4">
+    <div id="globalAlertRegion" aria-live="polite" class="mb-3"></div>
+    
+    <nav aria-label="Breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item"><a href="books.html">Catalog</a></li>
+        <li class="breadcrumb-item active" aria-current="page" id="breadcrumbTitle">Book Details</li>
+      </ol>
+    </nav>
+
+    <section id="bookDetailsContainer" aria-live="polite">
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading book details...</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-bookhub py-4">
+    <div class="container">
+      <div class="row gy-3 align-items-center">
+        <div class="col-md-6">
+          <p class="mb-1 fw-semibold">BookHub — Online Library &amp; Book Borrowing System</p>
+          <p class="mb-0 small text-secondary-emphasis">CEDS 411 Web Applications Project &bull; Powered by Node.js, Express, Bootstrap 5 &amp; Open Library API.</p>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <a href="books.html" class="me-3">Browse 30 Open-Source Books</a>
+          <a href="borrow.html" class="me-3">Request Borrowing</a>
+          <a href="admin.html">Librarian Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/book-details.js"></script>
+</body>
+</html>

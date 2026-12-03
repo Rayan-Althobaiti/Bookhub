@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Requests & Reading List | BookHub — Online Library &amp; Book Borrowing System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-bookhub" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-book-half fs-4" aria-hidden="true"></i>
+          <span>BookHub</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item">
+              <a class="nav-link " href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="books.html">Catalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="borrow.html">Borrow a Book</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="my-requests.html" aria-current="page">My Requests & Reading List <span id="navReadingCount" class="badge bg-warning text-dark ms-1">0</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="admin.html">Admin Panel</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container py-4">
+    <div id="globalAlertRegion" aria-live="polite" class="mb-3"></div>
+    
+    <section class="mb-5" aria-labelledby="myRequestsHeading">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div>
+          <h1 id="myRequestsHeading" class="h2 fw-bold mb-1">My Borrowing Requests &amp; Reading List</h1>
+          <p class="text-muted mb-0">Track request approvals, return active borrowed copies, and manage your saved reading list.</p>
+        </div>
+        <a href="borrow.html" class="btn btn-primary-bh">
+          <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> New Borrow Request
+        </a>
+      </div>
+
+      <!-- Filter Requests -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <form id="filterRequestsForm" class="row g-3 align-items-end">
+            <div class="col-md-5">
+              <label for="filterEmailInput" class="form-label fw-semibold">Filter by Borrower Email</label>
+              <input type="email" id="filterEmailInput" class="form-control" placeholder="Leave blank to view all requests..." />
+            </div>
+            <div class="col-md-4">
+              <label for="filterStatusSelect" class="form-label fw-semibold">Request Status</label>
+              <select id="filterStatusSelect" class="form-select">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending Approval</option>
+                <option value="approved">Approved (Borrowed)</option>
+                <option value="returned">Returned</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="submit" class="btn btn-outline-primary">Apply Filter</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="table-responsive bg-white rounded-3 border shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Request ID</th>
+              <th scope="col">Book Title</th>
+              <th scope="col">Borrower</th>
+              <th scope="col">Borrow Period</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTableBody">
+            <tr><td colspan="6" class="text-center py-4">Loading requests...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="readingListHeading">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 id="readingListHeading" class="h4 fw-bold mb-0">
+          <i class="bi bi-bookmark-heart text-primary me-2" aria-hidden="true"></i>Saved Reading List
+        </h2>
+        <button type="button" id="clearReadingListBtn" class="btn btn-sm btn-outline-danger">Clear Reading List</button>
+      </div>
+      <div id="readingListGrid" class="row g-4" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer-bookhub py-4">
+    <div class="container">
+      <div class="row gy-3 align-items-center">
+        <div class="col-md-6">
+          <p class="mb-1 fw-semibold">BookHub — Online Library &amp; Book Borrowing System</p>
+          <p class="mb-0 small text-secondary-emphasis">CEDS 411 Web Applications Project &bull; Powered by Node.js, Express, Bootstrap 5 &amp; Open Library API.</p>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <a href="books.html" class="me-3">Browse 30 Open-Source Books</a>
+          <a href="borrow.html" class="me-3">Request Borrowing</a>
+          <a href="admin.html">Librarian Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/my-requests.js"></script>
+</body>
+</html>

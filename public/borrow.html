@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borrow a Book | BookHub — Online Library &amp; Book Borrowing System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-bookhub" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-book-half fs-4" aria-hidden="true"></i>
+          <span>BookHub</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item">
+              <a class="nav-link " href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="books.html">Catalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="borrow.html" aria-current="page">Borrow a Book</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="my-requests.html">My Requests & Reading List <span id="navReadingCount" class="badge bg-warning text-dark ms-1">0</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="admin.html">Admin Panel</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container py-4">
+    <div id="globalAlertRegion" aria-live="polite" class="mb-3"></div>
+    
+    <section class="row justify-content-center" aria-labelledby="borrowHeading">
+      <div class="col-lg-8">
+        <div class="card shadow-sm border-1">
+          <div class="card-header bg-primary text-white py-3">
+            <h1 id="borrowHeading" class="h4 mb-0">
+              <i class="bi bi-journal-plus me-2" aria-hidden="true"></i>Book Borrowing Request Form
+            </h1>
+          </div>
+          <div class="card-body p-4">
+            <p class="text-muted mb-4">Complete the form below to submit a borrowing request. Requests are validated and persisted to the library server, and can be tracked on the <a href="my-requests.html">My Requests</a> page.</p>
+
+            <div id="borrowFeedback" aria-live="polite"></div>
+
+            <form id="borrowForm" novalidate>
+              <div class="mb-3">
+                <label for="bookSelect" class="form-label fw-semibold">Select Book <span class="text-danger">*</span></label>
+                <select id="bookSelect" name="bookId" class="form-select" required aria-describedby="bookSelectHelp">
+                  <option value="">-- Choose an available book --</option>
+                </select>
+                <div id="bookSelectHelp" class="form-text">Only books with available copies in stock can be borrowed.</div>
+                <div class="invalid-feedback">Please select a book from the catalog.</div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="borrowerName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                  <input type="text" id="borrowerName" name="borrowerName" class="form-control" minlength="2" maxlength="120" placeholder="e.g., Rayan Althobaiti" required />
+                  <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="studentId" class="form-label fw-semibold">University / Member ID <span class="text-danger">*</span></label>
+                  <input type="text" id="studentId" name="studentId" class="form-control" pattern="[A-Za-z0-9-]{4,20}" placeholder="e.g., 2442161" required aria-describedby="studentIdHelp" />
+                  <div id="studentIdHelp" class="form-text">4–20 alphanumeric characters.</div>
+                  <div class="invalid-feedback">Enter a valid ID (4–20 letters or numbers).</div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="borrowerEmail" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                <input type="email" id="borrowerEmail" name="borrowerEmail" class="form-control" placeholder="e.g., student@uj.edu.sa" required />
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="borrowDate" class="form-label fw-semibold">Borrow Start Date <span class="text-danger">*</span></label>
+                  <input type="date" id="borrowDate" name="borrowDate" class="form-control" required />
+                  <div class="invalid-feedback">Please choose a valid start date.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="dueDate" class="form-label fw-semibold">Expected Return Date <span class="text-danger">*</span></label>
+                  <input type="date" id="dueDate" name="dueDate" class="form-control" required aria-describedby="dueDateHelp" />
+                  <div id="dueDateHelp" class="form-text">Maximum loan period is 30 days.</div>
+                  <div class="invalid-feedback">Return date must be 1 to 30 days after the borrow date.</div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="borrowNotes" class="form-label fw-semibold">Course / Purpose Notes (Optional)</label>
+                <textarea id="borrowNotes" name="notes" class="form-control" rows="2" maxlength="400" placeholder="Optional note for the librarian..."></textarea>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button type="submit" id="submitBorrowBtn" class="btn btn-primary-bh px-4">
+                  <i class="bi bi-check2-circle me-1" aria-hidden="true"></i> Submit Borrowing Request
+                </button>
+                <a href="books.html" class="btn btn-outline-secondary">Cancel &amp; Return to Catalog</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-bookhub py-4">
+    <div class="container">
+      <div class="row gy-3 align-items-center">
+        <div class="col-md-6">
+          <p class="mb-1 fw-semibold">BookHub — Online Library &amp; Book Borrowing System</p>
+          <p class="mb-0 small text-secondary-emphasis">CEDS 411 Web Applications Project &bull; Powered by Node.js, Express, Bootstrap 5 &amp; Open Library API.</p>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <a href="books.html" class="me-3">Browse 30 Open-Source Books</a>
+          <a href="borrow.html" class="me-3">Request Borrowing</a>
+          <a href="admin.html">Librarian Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/borrow.js"></script>
+</body>
+</html>
